@@ -130,7 +130,16 @@ export default function FormProduto({
         <label htmlFor="categoria_id" className="text-sm font-medium">
           Categoria *
         </label>
+        {/*
+          Depois de cada envio, o React reseta o formulário e cada campo volta
+          ao seu defaultValue. Nos <input> o React atualiza o defaultValue a
+          cada render, mas no <select> ele só é aplicado quando o elemento é
+          MONTADO. Por isso usamos key: quando a categoria a restaurar muda, a
+          key muda, o React recria o <select> e a opção certa volta a ser a
+          padrão (sem isso, voltaria para "Selecione..." após um erro).
+        */}
         <select
+          key={valor("categoria_id")}
           id="categoria_id"
           name="categoria_id"
           defaultValue={valor("categoria_id")}
