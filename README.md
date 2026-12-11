@@ -175,3 +175,7 @@ O build precisa do banco configurado, porque o `generateStaticParams` consulta o
 - **`middleware.ts`**: no Next 16, este arquivo foi renomeado para `proxy.ts`. O nome antigo ainda funciona, mas o build mostra o aviso *"The middleware file convention is deprecated"*. Mantivemos `middleware.ts` porque é o nome pedido no enunciado. Para migrar: `npx @next/codemod@latest middleware-to-proxy .`
 - **Cache**: o template do Next 16 vem com `cacheComponents: true` (o modelo novo, com `"use cache"`). Deixamos essa opção desligada para usar o modelo clássico (SSG com `generateStaticParams` + `revalidatePath`), que é o conteúdo da disciplina.
 - **Entrar/Sair no navegador**: o botão verifica o login no lado do cliente. Se o layout lesse cookies no servidor, todas as páginas virariam dinâmicas e o detalhe do produto perderia o SSG.
+
+## Uso de IA
+
+A IA (Claude Code) ajudou na especificação, na integração com o Supabase, na verificação do build e na correção de um bug. Os prompts usados, com o texto exato, estão em [PROMPTS.md](PROMPTS.md).
